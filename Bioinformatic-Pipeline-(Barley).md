@@ -23,3 +23,20 @@ silva-138-99-seqs.qza
 silva-138-99-tax.qza
 unite-04.02.2020-seqs.qza
 unite-04.02.2020-tax.qza
+
+3. Fetch and verify raw reads
+`cd pipeline_raw_reads_to_counts`
+`sbatch 1_Fetch_And_Verify_Raw_Reads.sh`
+Inspect the generated manifest
+`cd ..`
+`ls -lh data/`
+There should be 
+ena_run_report.tsv
+run_manifest.tsv
+`column -t -s $'\t' data/run_manifest.tsv | head -20`
+
+4. Quality Control; Fast QC diagnosis
+`module load QIIME2/2025.4-amplicon
+module load FastQC/0.12.1-Java-11
+module load MultiQC/1.28-foss-2024a
+`
