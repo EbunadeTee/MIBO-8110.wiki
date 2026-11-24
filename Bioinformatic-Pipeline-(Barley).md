@@ -5,3 +5,16 @@ Review config/project.env
 ``nano config/project.env``
 
 2. Load required modules and review reference database.
+```nano references/00_Fetch_Reference_Databases.sh```
+#Replace lines 44-46 with
+# Locate the project root from the directory where sbatch was submitted.
+: "${SLURM_SUBMIT_DIR:?Submit this script from the barley project directory}"
+
+# Load shared pipeline functions.
+source "${SLURM_SUBMIT_DIR}/pipeline_raw_reads_to_counts/lib/common.sh"
+#Submit batch script
+```sbatch references/00_Fetch_Reference_Databases.sh```
+#To view Job status
+```sacct -u $USER --starttime today --format=JobID,JobName,State,ExitCode```
+#To view database
+```ls -lh references/*.qza```
